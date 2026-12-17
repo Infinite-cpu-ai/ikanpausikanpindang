@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="Form registrasi Laut Bercerita 2026 bersama Ikanpausikanpindang.">
         <title>Daftar Laut Bercerita 2026 - {{ config('app.name', 'Ikanpausikanpindang') }}</title>
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/slots.js'])
     </head>
     <body class="min-h-screen overflow-x-hidden bg-[#021426] text-white antialiased">
         <header class="relative z-30 border-b border-white/10 bg-[#021426]/75 backdrop-blur-xl">
@@ -17,7 +17,11 @@
                 <div class="flex items-center gap-6 text-sm font-semibold text-white/75">
                     <a href="{{ route('home') }}#acara" class="hidden transition hover:text-[#63d8f2] sm:block">Tentang acara</a>
                     <a href="{{ route('home') }}#jadwal" class="hidden transition hover:text-[#63d8f2] sm:block">Jadwal</a>
-                    <a href="{{ route('registrations.create') }}" class="rounded-full bg-[#f7c95c] px-4 py-2 text-[#032744]">Daftar</a>
+                    <a href="{{ route('registrations.mine') }}" class="rounded-full bg-[#f7c95c] px-4 py-2 text-[#032744]">Tiket saya</a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="transition hover:text-[#63d8f2]">Keluar</button>
+                    </form>
                 </div>
             </nav>
         </header>
@@ -91,7 +95,18 @@
                                 <p class="text-sm leading-6 text-white/75"><strong class="text-[#f7c95c]">Simpan tiket ini.</strong><br>Tunjukkan kode tiket saat registrasi ulang di lokasi acara.</p>
                                 <img src="{{ asset('images/ikanpausikanpindang-mascot.jpeg') }}" alt="Maskot Ikanpausikanpindang" class="h-16 w-16 rounded-full border-2 border-[#a6f0ff]/70 object-cover">
                             </div>
+                            @if ($ticket['is_owner'])
+                                <form method="POST" action="{{ route('registrations.destroy') }}" class="relative mt-4 text-right" onsubmit="return confirm('Batalkan pendaftaran? Slot kamu akan dikembalikan.')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-sm font-semibold text-white/55 underline decoration-white/30 underline-offset-4 transition hover:text-red-200">Batalkan pendaftaran</button>
+                                </form>
+                            @endif
                         </div>
+                    @endif
+
+                    @if (session('status'))
+                        <div class="relative mb-8 rounded-2xl border border-[#63d8f2]/40 bg-[#63d8f2]/10 p-5 text-[#d9faff]" role="status">{{ session('status') }}</div>
                     @endif
 
                     @if ($errors->any())
@@ -111,13 +126,13 @@
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div>
                                 <label for="name" class="block text-sm font-semibold text-[#d9faff]">Nama lengkap</label>
-                                <input id="name" name="name" type="text" value="{{ old('name') }}" required maxlength="120" autocomplete="name" placeholder="Nama sesuai identitas" class="mt-2 block w-full rounded-xl border border-white/15 bg-[#031c35]/60 px-4 py-3 text-white placeholder:text-white/35 outline-none transition focus:border-[#63d8f2] focus:ring-2 focus:ring-[#63d8f2]/20">
-                                @error('name')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                                <input id="name" name="name" type="text" value="{{ old('name', auth()->user()->name) }}" required maxlength="120" autocomplete="name" placeholder="Nama sesuai identitas" class="mt-2 block w-full rounded-xl border border-white/15 bg-[#031c35]/60 px-4 py-3 text-white placeholder:text-white/35 outline-none transition focus:border-[#63d8f2] focus:ring-2 focus:ring-[#63d8f2]/20">
+                                @error('name')<p class="mt-1 text-sm text-red-300">{{ $message }}</p>@enderror
                             </div>
                             <div>
-                                <label for="email" class="block text-sm font-semibold text-[#d9faff]">Email</label>
-                                <input id="email" name="email" type="email" value="{{ old('email') }}" required maxlength="255" autocomplete="email" placeholder="kamu@email.com" class="mt-2 block w-full rounded-xl border border-white/15 bg-[#031c35]/60 px-4 py-3 text-white placeholder:text-white/35 outline-none transition focus:border-[#63d8f2] focus:ring-2 focus:ring-[#63d8f2]/20">
-                                @error('email')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                                <label for="email" class="block text-sm font-semibold text-[#d9faff]">Email (dari akun login)</label>
+                                <input id="email" type="email" value="{{ auth()->user()->email }}" readonly class="mt-2 block w-full cursor-not-allowed rounded-xl border border-white/10 bg-[#031c35]/30 px-4 py-3 text-white/60 outline-none">
+                                @error('email')<p class="mt-1 text-sm text-red-300">{{ $message }}</p>@enderror
                             </div>
                         </div>
 
@@ -125,7 +140,7 @@
                         <div>
                             <label for="phone" class="block text-sm font-semibold text-[#d9faff]">Nomor telepon</label>
                             <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" required maxlength="30" autocomplete="tel" placeholder="08xxxxxxxxxx" class="mt-2 block w-full rounded-xl border border-white/15 bg-[#031c35]/60 px-4 py-3 text-white placeholder:text-white/35 outline-none transition focus:border-[#63d8f2] focus:ring-2 focus:ring-[#63d8f2]/20">
-                            @error('phone')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                            @error('phone')<p class="mt-1 text-sm text-red-300">{{ $message }}</p>@enderror
                         </div>
                         <div>
                             <label for="gender" class="block text-sm font-semibold text-[#d9faff]">Jenis kelamin</label>
@@ -135,12 +150,12 @@
                                 <option value="female" class="bg-[#031c35]" @selected(old('gender') === 'female')>Perempuan</option>
                                 <option value="other" class="bg-[#031c35]" @selected(old('gender') === 'other')>Other</option>
                             </select>
-                            @error('gender')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                            @error('gender')<p class="mt-1 text-sm text-red-300">{{ $message }}</p>@enderror
                         </div>
                         <div id="gender-other-wrapper" class="{{ old('gender') === 'other' ? '' : 'hidden' }} sm:col-span-2">
                             <label for="gender_other" class="block text-sm font-semibold text-[#d9faff]">Sebutkan jenis kelamin</label>
                             <input id="gender_other" name="gender_other" type="text" value="{{ old('gender_other') }}" maxlength="80" placeholder="Tulis jawabanmu" class="mt-2 block w-full rounded-xl border border-white/15 bg-[#031c35]/60 px-4 py-3 text-white placeholder:text-white/35 outline-none transition focus:border-[#63d8f2] focus:ring-2 focus:ring-[#63d8f2]/20">
-                            @error('gender_other')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                            @error('gender_other')<p class="mt-1 text-sm text-red-300">{{ $message }}</p>@enderror
                         </div>
                         </div>
 
@@ -149,27 +164,32 @@
                             <p class="mt-1 text-sm text-white/55">Kamu bisa memilih lebih dari satu kegiatan.</p>
                             <div class="mt-4 grid gap-3 sm:grid-cols-2">
                                 @foreach ($event['schedules'] as $value => $schedule)
-                                    <label class="group flex cursor-pointer items-start gap-3 rounded-2xl border border-white/15 bg-[#031c35]/45 p-4 transition hover:-translate-y-0.5 hover:border-[#63d8f2]/70 hover:bg-[#0b5273]/50 has-[:checked]:border-[#f7c95c] has-[:checked]:bg-[#0b5273]/70">
-                                        <input type="checkbox" name="schedule[]" value="{{ $value }}" @checked(in_array($value, old('schedule', []), true)) class="mt-1 accent-[#f7c95c]">
-                                        <span><strong class="block text-sm text-[#d9faff]">{{ $schedule['day'] }} · {{ $schedule['time'] }}</strong><span class="mt-1 block text-sm text-white/55 transition group-hover:text-white/75">{{ $schedule['title'] }}</span></span>
+                                    @php($remaining = $slots->has($value) ? $slots[$value]->remaining() : null)
+                                    <label data-slot-card="{{ $value }}" class="group flex cursor-pointer items-start gap-3 rounded-2xl border border-white/15 bg-[#031c35]/45 p-4 transition hover:-translate-y-0.5 hover:border-[#63d8f2]/70 hover:bg-[#0b5273]/50 has-[:checked]:border-[#f7c95c] has-[:checked]:bg-[#0b5273]/70 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:disabled]:hover:translate-y-0">
+                                        <input type="checkbox" name="schedule[]" value="{{ $value }}" data-slot-input @checked(in_array($value, old('schedule', []), true)) @disabled($remaining === 0) class="mt-1 accent-[#f7c95c]">
+                                        <span class="flex-1"><strong class="block text-sm text-[#d9faff]">{{ $schedule['day'] }} · {{ $schedule['time'] }}</strong><span class="mt-1 block text-sm text-white/55 transition group-hover:text-white/75">{{ $schedule['title'] }}</span>
+                                            @if ($remaining !== null)
+                                                <span data-slot-remaining="{{ $value }}" class="mt-2 inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold {{ $remaining === 0 ? 'bg-red-400/20 text-red-200' : ($remaining <= 5 ? 'bg-[#f7c95c]/20 text-[#f7c95c]' : 'bg-[#63d8f2]/15 text-[#a6f0ff]') }}">{{ $remaining === 0 ? 'Penuh' : "Sisa {$remaining} slot" }}</span>
+                                            @endif
+                                        </span>
                                     </label>
                                 @endforeach
                             </div>
-                            @error('schedule')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
-                            @error('schedule.*')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                            @error('schedule')<p class="mt-1 text-sm text-red-300">{{ $message }}</p>@enderror
+                            @error('schedule.*')<p class="mt-1 text-sm text-red-300">{{ $message }}</p>@enderror
                         </fieldset>
 
                         <div>
                             <label for="notes" class="block text-sm font-semibold text-[#d9faff]">Catatan <span class="font-normal text-white/40">(opsional)</span></label>
                             <textarea id="notes" name="notes" rows="3" maxlength="1000" placeholder="Ada kebutuhan khusus atau pesan untuk panitia?" class="mt-2 block w-full rounded-xl border border-white/15 bg-[#031c35]/60 px-4 py-3 text-white placeholder:text-white/35 outline-none transition focus:border-[#63d8f2] focus:ring-2 focus:ring-[#63d8f2]/20">{{ old('notes') }}</textarea>
-                            @error('notes')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                            @error('notes')<p class="mt-1 text-sm text-red-300">{{ $message }}</p>@enderror
                         </div>
 
                         <label class="flex items-start gap-3 text-sm text-white/65">
                             <input type="checkbox" name="agree" value="1" @checked(old('agree')) required class="mt-1 accent-[#f7c95c]">
                             <span>Saya menyatakan data yang diisi benar dan menyetujui data ini digunakan untuk pendaftaran acara.</span>
                         </label>
-                        @error('agree')<p class="-mt-3 text-sm text-red-700">{{ $message }}</p>@enderror
+                        @error('agree')<p class="-mt-3 text-sm text-red-300">{{ $message }}</p>@enderror
 
                         <button type="submit" class="w-full rounded-full bg-[#f7c95c] px-6 py-3.5 font-bold text-[#032744] shadow-lg shadow-[#f7c95c]/20 transition hover:-translate-y-1 hover:bg-[#ffe18d]">Kirim pendaftaran <span aria-hidden="true">→</span></button>
                     </form>
@@ -178,7 +198,7 @@
             </div>
         </main>
 
-        <footer class="bg-[#031c35] px-6 py-8 text-center text-sm text-white/55"><p>© {{ date('Y') }} Ikanpausikanpindang · Laut Bercerita 2026</p></footer>
+        <footer class="bg-[#031c35] px-6 py-8 text-center text-sm text-white/55"><p>© {{ date('Y') }} Ikanpausikanpindang · Laut Bercerita 2026 · <a href="{{ route('privacy') }}" class="underline decoration-white/30 underline-offset-4 transition hover:text-[#63d8f2]">Kebijakan privasi</a></p></footer>
         <script>
             document.getElementById('gender')?.addEventListener('change', (event) => {
                 const wrapper = document.getElementById('gender-other-wrapper');

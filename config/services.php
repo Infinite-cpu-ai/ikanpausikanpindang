@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'supabase' => [
+        'url' => env('SUPABASE_URL'),
+        'anon_key' => env('SUPABASE_ANON_KEY'),
+        'admin_emails' => array_filter(array_map(
+            'strtolower',
+            array_map('trim', explode(',', (string) env('SUPABASE_ADMIN_EMAILS', ''))),
+        )),
+    ],
+
 ];

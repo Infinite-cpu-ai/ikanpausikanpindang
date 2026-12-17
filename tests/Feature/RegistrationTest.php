@@ -2,14 +2,21 @@
 
 use App\Mail\RegistrationConfirmation;
 use App\Models\Registration;
+use App\Models\ScheduleSlot;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Symfony\Component\Mailer\Exception\TransportException;
 
 uses(RefreshDatabase::class);
 
+it('redirects guests to the login page', function () {
+    $this->get('/pendaftaran')->assertRedirect(route('login'));
+    $this->post('/pendaftaran', [])->assertRedirect(route('login'));
+});
+
 it('renders the registration form', function () {
-    $response = $this->get('/pendaftaran');
+    $response = $this->actingAs(User::factory()->create())->get('/pendaftaran');
 
     $response
         ->assertOk()
@@ -34,7 +41,7 @@ it('sends a confirmation email for valid registration data', function () {
         'agree' => '1',
     ];
 
-    $response = $this->post('/pendaftaran', $registration);
+    $response = $this->actingAs(User::factory()->create(['email' => 'budi@example.com']))->post('/pendaftaran', $registration);
 
     $response->assertRedirect();
     $response->assertRedirectContains('/pendaftaran/tiket/LB26-');
@@ -47,7 +54,7 @@ it('sends a confirmation email for valid registration data', function () {
     $storedRegistration = Registration::where('email', $registration['email'])->first();
     expect($storedRegistration)->not->toBeNull();
 
-    $ticketResponse = $this->get(route('registrations.ticket', $storedRegistration->ticket_code));
+    $ticketResponse = $this->actingAs($storedRegistration->user)->get(route('registrations.ticket', $storedRegistration->ticket_code));
     $ticketResponse
         ->assertOk()
         ->assertSee($storedRegistration->ticket_code)
@@ -62,9 +69,8 @@ it('returns a useful form error when confirmation email delivery fails', functio
         new TransportException('SMTP unavailable')
     );
 
-    $response = $this->from('/pendaftaran')->post('/pendaftaran', [
+    $response = $this->actingAs(User::factory()->create())->from('/pendaftaran')->post('/pendaftaran', [
         'name' => 'Budi Santoso',
-        'email' => 'budi@example.com',
         'phone' => '08123456789',
         'gender' => 'male',
         'schedule' => ['sunday-14-morning'],
@@ -74,6 +80,9 @@ it('returns a useful form error when confirmation email delivery fails', functio
     $response
         ->assertRedirect('/pendaftaran')
         ->assertSessionHasErrors('email');
+
+    expect(Registration::count())->toBe(0)
+        ->and(ScheduleSlot::where('schedule_key', 'sunday-14-morning')->value('registered_count'))->toBe(0);
 });
 
 it('accepts a custom gender label when other is selected', function () {
@@ -89,7 +98,7 @@ it('accepts a custom gender label when other is selected', function () {
 
     Mail::fake();
 
-    $response = $this->post('/pendaftaran', $registration);
+    $response = $this->actingAs(User::factory()->create(['email' => 'budi@example.com']))->post('/pendaftaran', $registration);
 
     $response
         ->assertRedirectContains('/pendaftaran/tiket/LB26-')
@@ -133,9 +142,8 @@ it('renders a polished confirmation email with registration details', function (
 it('rejects invalid registration data without sending email', function () {
     Mail::fake();
 
-    $response = $this->from('/pendaftaran')->post('/pendaftaran', [
+    $response = $this->actingAs(User::factory()->create())->from('/pendaftaran')->post('/pendaftaran', [
         'name' => '',
-        'email' => 'not-an-email',
         'phone' => '',
         'gender' => 'unknown',
         'gender_other' => '',
@@ -145,6 +153,6 @@ it('rejects invalid registration data without sending email', function () {
 
     $response
         ->assertRedirect('/pendaftaran')
-        ->assertSessionHasErrors(['name', 'email', 'phone', 'gender', 'schedule', 'agree']);
+        ->assertSessionHasErrors(['name', 'phone', 'gender', 'schedule', 'agree']);
     Mail::assertNothingSent();
 });
