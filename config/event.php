@@ -5,6 +5,10 @@ return [
     'date_range' => '14–20 Juni 2026',
     'location' => 'Pantai Tanjung Biru',
     'default_quota' => 50,
+
+    'stream_seconds' => 25,
+
+    'stream_interval_ms' => 1000,
     'schedules' => [
         'sunday-14-morning' => [
             'day' => 'Minggu, 14 Juni',

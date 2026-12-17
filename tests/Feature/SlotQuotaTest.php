@@ -116,3 +116,17 @@ it('only lets the owner or an admin open a ticket', function () {
     auth()->logout();
     $this->get($ticketUrl)->assertRedirect(route('login'));
 });
+
+it('streams the remaining seats as server-sent events', function () {
+    config(['event.stream_seconds' => 0]);
+    ScheduleSlot::where('schedule_key', 'monday-15')->update(['quota' => 10, 'registered_count' => 4]);
+
+    $response = $this->get(route('slots.events'))->assertOk();
+
+    expect($response->headers->get('Content-Type'))->toContain('text/event-stream');
+
+    $body = $response->streamedContent();
+    preg_match('/^data: (.+)$/m', $body, $matches);
+
+    expect(json_decode($matches[1], true)['monday-15'])->toBe(['quota' => 10, 'remaining' => 6]);
+});

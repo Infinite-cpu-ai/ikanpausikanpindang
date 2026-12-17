@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\SlotController;
+use App\Http\Controllers\SlotEventController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,6 +17,7 @@ Route::get('/', function () {
 Route::view('/kebijakan-privasi', 'privacy', ['event' => config('event')])->name('privacy');
 
 Route::get('/api/slots', SlotController::class)->name('slots.index');
+Route::get('/events', SlotEventController::class)->name('slots.events');
 
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'create'])->name('login');
