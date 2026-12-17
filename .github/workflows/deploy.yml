@@ -99,17 +99,34 @@ jobs:
     - name: Install Production Composer Dependencies
       run: composer install --no-dev --optimize-autoloader --prefer-dist --no-ansi --no-interaction --no-progress
 
-    - name: Package Vendor Directory
-      run: tar -czf vendor.tar.gz vendor
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
 
-    - name: Upload Vendor Package to Server
+    # public/build is gitignored, so the assets are built here and shipped like vendor/.
+    # VITE_* values are baked in at build time; they are public (project URL + publishable key).
+    - name: Build Frontend Assets
+      run: |
+        npm ci
+        npm run build
+      env:
+        VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+        VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+
+    - name: Package Vendor and Build Directories
+      run: |
+        tar -czf vendor.tar.gz vendor
+        tar -czf build.tar.gz -C public build
+
+    - name: Upload Vendor and Build Packages to Server
       uses: appleboy/scp-action@v1.0.0
       with:
         host: ${{ secrets.SSH_HOST }}
         username: ${{ secrets.SSH_USERNAME }}
         password: ${{ secrets.SSH_PASSWORD }}
         port: 22
-        source: "vendor.tar.gz"
+        source: "vendor.tar.gz,build.tar.gz"
         target: "/home/lius-ikanpausikanpindang/htdocs/ikanpausikanpindang.lius.my.id"
 
     - name: Deploy via SSH
@@ -125,6 +142,9 @@ jobs:
           rm -rf vendor
           tar -xzf vendor.tar.gz
           rm -f vendor.tar.gz
+          rm -rf public/build
+          tar -xzf build.tar.gz -C public
+          rm -f build.tar.gz
           find bootstrap/cache -maxdepth 1 -type f -name '*.php' -delete
           php artisan package:discover --ansi
           php artisan migrate --force
