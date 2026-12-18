@@ -5,14 +5,14 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="Laut Bercerita 2027 - festival laut, budaya pesisir, dan konservasi bersama Ikanpausikanpindang.">
         <title>Laut Bercerita 2027 - {{ config('app.name', 'Ikanpausikanpindang') }}</title>
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/attendees.js'])
     </head>
     <body class="min-h-screen overflow-x-hidden bg-deep text-white antialiased">
         <x-site-nav :overlay="true" />
         <x-dive-gauge />
 
         <main>
-            <section id="beranda" class="relative isolate min-h-[720px] overflow-hidden bg-gradient-to-b from-deep via-tide to-reef">
+            <section id="beranda" class="relative isolate min-h-[720px] overflow-hidden bg-gradient-to-b from-tide via-tide to-deep">
                 <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 20% 20%, var(--color-mist) 0 1px, transparent 1px), radial-gradient(circle at 80% 60%, var(--color-mist) 0 1px, transparent 1px); background-size: 80px 80px, 120px 120px;"></div>
                 <x-caustics />
                 <div class="bubble absolute bottom-16 left-[12%] h-3 w-3 rounded-full border border-white/60"></div>
@@ -48,20 +48,21 @@
                     </div>
                 </div>
 
-                <div class="absolute bottom-0 left-0 flex w-[200%] text-foam wave-slide" aria-hidden="true">
+                <div class="absolute bottom-0 left-0 flex w-[200%] text-deep wave-slide" aria-hidden="true">
                     <svg class="h-28 w-1/2 shrink-0" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0 64c120-50 240-50 360 0s240 50 360 0 240-50 360 0 240 50 360 0v56H0z"/></svg>
                     <svg class="h-28 w-1/2 shrink-0" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0 64c120-50 240-50 360 0s240 50 360 0 240-50 360 0 240 50 360 0v56H0z"/></svg>
                 </div>
             </section>
 
-            <section id="acara" class="bg-foam py-20 text-deep lg:py-28">
-                <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <section id="acara" class="relative isolate overflow-hidden bg-gradient-to-b from-deep to-abyss py-20 text-white lg:py-28">
+                <x-trash-drift :level="1" />
+                <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
                     <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end lg:gap-12">
                         <h2 class="font-serif text-4xl font-bold leading-tight text-balance sm:text-5xl">Tujuh hari. Banyak cerita.</h2>
-                        <p class="max-w-2xl text-lg leading-8 text-deep/70">Laut Bercerita adalah ruang temu untuk siapa pun yang ingin mengenal laut lebih dekat. Ikuti lokakarya, pertunjukan, jelajah kuliner, dan aksi nyata bersama komunitas pesisir.</p>
+                        <p class="max-w-2xl text-lg leading-8 text-white/75">Laut Bercerita adalah ruang temu untuk siapa pun yang ingin mengenal laut lebih dekat. Ikuti lokakarya, pertunjukan, jelajah kuliner, dan aksi nyata bersama komunitas pesisir.</p>
                     </div>
 
-                    <div class="mt-14 grid overflow-hidden rounded-[2rem] shadow-xl shadow-deep/15 md:grid-cols-3">
+                    <div class="mt-14 grid overflow-hidden rounded-[2rem] shadow-xl shadow-trench/50 md:grid-cols-3">
                         <article class="group relative flex min-h-[27rem] flex-col justify-between bg-gradient-to-b from-foam to-mist p-8 text-deep lg:p-10">
                             <p class="font-mono text-sm font-medium tabular-nums text-tide">0 m <span class="font-sans text-tide/80">· permukaan</span></p>
                             <svg class="my-8 h-36 w-36 text-tide motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:-translate-y-1" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -115,9 +116,10 @@
                 </div>
             </section>
 
-            <section id="jadwal" class="bg-abyss py-20 lg:py-28">
-                <div class="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><h2 class="font-serif text-4xl font-bold sm:text-5xl">Ikuti alirannya.</h2></div><p class="max-w-sm text-white/60">Pilih kegiatan favoritmu, lalu amankan tempat sebelum penuh.</p></div>
+            <section id="jadwal" class="relative isolate overflow-hidden bg-gradient-to-b from-abyss to-trench py-20 lg:py-28">
+                <x-trash-drift :level="2" />
+                <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
+                    <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><h2 class="font-serif text-4xl font-bold sm:text-5xl">Ikuti alirannya.</h2></div><div class="max-w-sm"><p class="text-white/60">Pilih kegiatan favoritmu, lalu amankan tempat sebelum penuh.</p><p class="mt-3 inline-flex items-center gap-2 text-sm text-white/80" role="status" data-live-status><span class="h-2 w-2 rounded-full bg-white/40" data-live-dot aria-hidden="true"></span><span data-live-status-text>Menghubungkan ke realtime…</span></p><a href="{{ route('realtime') }}" class="mt-2 block text-sm font-semibold text-mist underline underline-offset-4 transition hover:text-white">Lihat aktivitas langsung →</a></div></div>
                     <div class="mt-12 grid gap-5 lg:grid-cols-2">
                         @foreach ($event['schedules'] as $index => $schedule)
                             <article class="rounded-3xl border border-white/10 bg-white/5 p-7">
@@ -126,16 +128,29 @@
                                     <span class="rounded-full bg-mist px-3 py-1 text-xs font-bold text-deep">HARI {{ str_pad((string) $schedule['day_number'], 2, '0', STR_PAD_LEFT) }}</span>
                                 </div>
                                 <div class="pt-5"><h3 class="font-bold">{{ $schedule['title'] }}</h3><p class="mt-1 text-sm text-white/55">{{ $event['location'] }}</p></div>
+                                @php($slot = $slots[$index] ?? null)
+                                <div class="mt-5 border-t border-white/10 pt-5" data-live-card="{{ $index }}">
+                                    <div class="flex items-baseline justify-between gap-3 text-sm">
+                                        <p class="text-white/80"><span class="font-mono text-lg font-bold tabular-nums text-white" data-live-count>{{ $slot?->registered_count ?? 0 }}</span><span class="font-mono tabular-nums text-white/70"> / <span data-live-quota>{{ $slot?->quota ?? config('event.default_quota') }}</span></span> terdaftar</p>
+                                        <p class="font-semibold text-mist" data-live-remaining>Sisa {{ $slot?->remaining() ?? config('event.default_quota') }}</p>
+                                    </div>
+                                    <div class="mt-3 h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Kuota terisi" aria-valuemin="0" aria-valuemax="{{ $slot?->quota ?? config('event.default_quota') }}" aria-valuenow="{{ $slot?->registered_count ?? 0 }}" data-live-meter>
+                                        <div class="h-full rounded-full bg-sun transition-[width] duration-700 ease-out" style="width: {{ $slot && $slot->quota > 0 ? round($slot->registered_count / $slot->quota * 100) : 0 }}%" data-live-bar></div>
+                                    </div>
+                                    <p class="mt-4 text-sm text-white/70" data-live-empty>Belum ada yang mendaftar. Jadilah yang pertama.</p>
+                                    <ul class="mt-4 flex flex-wrap gap-2" data-live-attendees aria-label="Peserta terdaftar"></ul>
+                                </div>
                             </article>
                         @endforeach
                     </div>
                 </div>
             </section>
 
-            <section class="bg-trench px-6 py-24 text-center text-white lg:py-32">
-                <h2 class="mx-auto max-w-2xl font-serif text-4xl font-bold leading-tight sm:text-5xl">Siap ikut arus?</h2>
-                <p class="mx-auto mt-5 max-w-xl leading-7 text-white/70">Daftar sekarang dan dapatkan konfirmasi acara langsung di email kamu.</p>
-                <a href="{{ route('registrations.create') }}" class="mt-8 inline-flex rounded-full bg-sun px-7 py-3.5 font-bold text-trench transition hover:-translate-y-1 hover:bg-sun-soft">Isi formulir registrasi →</a>
+            <section class="relative isolate overflow-hidden bg-trench px-6 py-24 text-center text-white lg:py-32">
+                <x-trash-drift :level="3" />
+                <h2 class="relative mx-auto max-w-2xl font-serif text-4xl font-bold leading-tight sm:text-5xl">Siap ikut arus?</h2>
+                <p class="relative mx-auto mt-5 max-w-xl leading-7 text-white/70">Daftar sekarang dan dapatkan konfirmasi acara langsung di email kamu.</p>
+                <a href="{{ route('registrations.create') }}" class="relative mt-8 inline-flex rounded-full bg-sun px-7 py-3.5 font-bold text-trench transition hover:-translate-y-1 hover:bg-sun-soft">Isi formulir registrasi →</a>
             </section>
         </main>
 

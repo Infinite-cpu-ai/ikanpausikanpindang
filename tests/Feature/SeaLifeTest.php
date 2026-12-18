@@ -23,5 +23,6 @@ it('shows the dive gauge and the caustic light on the home page', function () {
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('data-dive-gauge', false)
-        ->assertSee('data-caustics', false);
+        ->assertSee('data-caustics', false)
+        ->assertSee('data-trash-drift', false);
 });

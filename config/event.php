@@ -4,7 +4,7 @@ return [
     'name' => 'Laut Bercerita 2027',
     'date_range' => '14–20 Juni 2027',
     'location' => 'Pantai Tanjung Biru',
-    'default_quota' => 50,
+    'default_quota' => 100,
 
     'ticket_prefix' => 'LB27',
 

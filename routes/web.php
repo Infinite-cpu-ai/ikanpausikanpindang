@@ -2,20 +2,27 @@
 
 use App\Http\Controllers\Admin\CheckInController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\AttendeeController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RealtimeController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\SlotController;
 use App\Http\Controllers\SlotEventController;
+use App\Models\ScheduleSlot;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome', [
         'event' => config('event'),
+        'slots' => ScheduleSlot::all()->keyBy('schedule_key'),
     ]);
 })->name('home');
 
 Route::view('/kebijakan-privasi', 'privacy', ['event' => config('event')])->name('privacy');
 
+Route::get('/realtime', [RealtimeController::class, 'show'])->name('realtime');
+Route::get('/api/activities', [RealtimeController::class, 'activities'])->name('activities.index');
+Route::get('/api/attendees', AttendeeController::class)->name('attendees.index');
 Route::get('/api/slots', SlotController::class)->name('slots.index');
 Route::get('/events', SlotEventController::class)->name('slots.events');
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Registration;
+use App\Models\ScheduleActivity;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -30,6 +31,8 @@ class CheckInController extends Controller
         }
 
         $registration->update(['checked_in_at' => now()]);
+        $registration->attendees()->update(['checked_in_at' => $registration->checked_in_at]);
+        ScheduleActivity::record(ScheduleActivity::CHECKED_IN, $registration, $registration->schedule);
 
         return back()->with('status', "Check-in berhasil: {$registration->name}.");
     }

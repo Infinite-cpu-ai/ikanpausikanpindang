@@ -43,7 +43,7 @@
 
                 <section>
                     <h2 class="font-serif text-2xl font-bold text-white">Siapa yang bisa melihat datamu</h2>
-                    <p class="mt-3">Hanya kamu dan panitia yang bertugas mengelola pendaftaran dan check-in. Peserta lain hanya melihat jumlah sisa slot per kegiatan, bukan data pribadi siapa pun.</p>
+                    <p class="mt-3">Hanya kamu dan panitia yang bertugas mengelola pendaftaran dan check-in. Peserta lain hanya melihat jumlah sisa slot per kegiatan dan daftar nama singkat peserta tiap kegiatan (misalnya "Hanzelius K."), tanpa email, nomor telepon, atau data pribadi lain.</p>
                 </section>
 
                 <section>

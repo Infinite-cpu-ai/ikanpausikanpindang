@@ -2,6 +2,8 @@
 
 use App\Mail\RegistrationConfirmation;
 use App\Models\Registration;
+use App\Models\ScheduleActivity;
+use App\Models\ScheduleAttendee;
 use App\Models\ScheduleSlot;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -68,7 +70,7 @@ it('disables full schedules on the form', function () {
         ->get('/pendaftaran')
         ->assertOk()
         ->assertSee('Penuh')
-        ->assertSee('Sisa 50 slot');
+        ->assertSee('Sisa 100 slot');
 });
 
 it('allows only one registration per account', function () {
@@ -129,4 +131,82 @@ it('streams the remaining seats as server-sent events', function () {
     preg_match('/^data: (.+)$/m', $body, $matches);
 
     expect(json_decode($matches[1], true)['monday-15'])->toBe(['quota' => 10, 'remaining' => 6]);
+});
+
+it('lists attendees per schedule with shortened names and live counts', function () {
+    Mail::fake();
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->post('/pendaftaran', registrationPayload([
+        'name' => 'Hanzelius Kwan',
+        'schedule' => ['sunday-14-morning', 'monday-15'],
+    ]));
+
+    $response = $this->getJson('/api/attendees')->assertOk();
+
+    expect($response->json('sunday-14-morning.quota'))->toBe(100)
+        ->and($response->json('sunday-14-morning.count'))->toBe(1)
+        ->and($response->json('sunday-14-morning.attendees.0.name'))->toBe('Hanzelius K.')
+        ->and($response->json('monday-15.attendees.0.checked_in'))->toBeFalse();
+
+    expect(json_encode($response->json()))->not->toContain('Kwan')->not->toContain('@');
+});
+
+it('drops an attendee from the list when the registration is cancelled', function () {
+    Mail::fake();
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->post('/pendaftaran', registrationPayload(['schedule' => ['monday-15']]));
+    expect(ScheduleAttendee::count())->toBe(1);
+
+    $this->actingAs($user->fresh())->delete('/pendaftaran');
+
+    expect(ScheduleAttendee::count())->toBe(0)
+        ->and($this->getJson('/api/attendees')->json('monday-15.count'))->toBe(0);
+});
+
+it('marks attendees as present after an admin check-in', function () {
+    Mail::fake();
+    $user = User::factory()->create();
+    $this->actingAs($user)->post('/pendaftaran', registrationPayload(['schedule' => ['monday-15']]));
+    $registration = Registration::firstOrFail();
+
+    $this->actingAs(User::factory()->create(['role' => 'admin']))
+        ->post('/admin/check-in', ['ticket_code' => $registration->ticket_code]);
+
+    expect($this->getJson('/api/attendees')->json('monday-15.attendees.0.checked_in'))->toBeTrue();
+});
+
+it('shortens names for the public list', function () {
+    expect(ScheduleAttendee::shortName('Siti Nur Aisyah'))->toBe('Siti A.')
+        ->and(ScheduleAttendee::shortName('Budi'))->toBe('Bud***');
+});
+
+it('shows the public realtime page to guests with the technical proof panel', function () {
+    $this->get('/realtime')
+        ->assertOk()
+        ->assertSee('Aktivitas langsung')
+        ->assertSee('live_activity')
+        ->assertSee('data-realtime-page', false);
+});
+
+it('logs register, cancel and check-in as activities for the live board', function () {
+    Mail::fake();
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->post('/pendaftaran', registrationPayload(['name' => 'Siti Nur Aisyah', 'schedule' => ['monday-15']]));
+    $registration = Registration::firstOrFail();
+
+    $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]))
+        ->post('/admin/check-in', ['ticket_code' => $registration->ticket_code]);
+
+    $this->actingAs($user->fresh())->delete('/pendaftaran');
+
+    $feed = $this->getJson('/api/activities')->assertOk();
+
+    expect(ScheduleActivity::pluck('action')->all())->toBe(['registered', 'checked_in', 'cancelled'])
+        ->and($feed->json('0.action'))->toBe('cancelled')
+        ->and($feed->json('0.name'))->toBe('Siti A.')
+        ->and($feed->json('0.schedule_key'))->toBe('monday-15')
+        ->and(json_encode($feed->json()))->not->toContain('Aisyah');
 });

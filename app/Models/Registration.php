@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Registration extends Model
 {
@@ -26,6 +27,11 @@ class Registration extends Model
             'schedule' => 'array',
             'checked_in_at' => 'datetime',
         ];
+    }
+
+    public function attendees(): HasMany
+    {
+        return $this->hasMany(ScheduleAttendee::class);
     }
 
     public function user(): BelongsTo

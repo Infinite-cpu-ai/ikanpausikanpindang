@@ -13,6 +13,7 @@
         <div class="flex items-center gap-6 text-sm font-semibold text-white/75">
             <a href="{{ route('home') }}#acara" class="hidden transition hover:text-mist sm:block">Tentang acara</a>
             <a href="{{ route('home') }}#jadwal" class="hidden transition hover:text-mist sm:block">Jadwal</a>
+            <a href="{{ route('realtime') }}" class="hidden transition hover:text-mist sm:block">Realtime</a>
             @auth
                 @if (auth()->user()->isAdmin())
                     <a href="{{ route('admin.dashboard') }}" class="transition hover:text-mist">Panitia</a>

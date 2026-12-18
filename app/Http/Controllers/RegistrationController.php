@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\RegistrationRequest;
 use App\Mail\RegistrationConfirmation;
 use App\Models\Registration;
+use App\Models\ScheduleActivity;
+use App\Models\ScheduleAttendee;
 use App\Models\ScheduleSlot;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
@@ -144,7 +146,20 @@ class RegistrationController extends Controller
 
             ScheduleSlot::whereIn('id', $slots->modelKeys())->increment('registered_count');
 
-            return Registration::create($data);
+            $registration = Registration::create($data);
+
+            $displayName = ScheduleAttendee::shortName($registration->name);
+
+            $registration->attendees()->createMany(
+                collect($keys)->map(fn (string $key): array => [
+                    'schedule_key' => $key,
+                    'display_name' => $displayName,
+                ])->all(),
+            );
+
+            ScheduleActivity::record(ScheduleActivity::REGISTERED, $registration, $keys);
+
+            return $registration;
         });
     }
 
@@ -156,6 +171,8 @@ class RegistrationController extends Controller
                 ->lockForUpdate()
                 ->where('registered_count', '>', 0)
                 ->decrement('registered_count');
+
+            ScheduleActivity::record(ScheduleActivity::CANCELLED, $registration, $registration->schedule);
 
             $registration->delete();
         });

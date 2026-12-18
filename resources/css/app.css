@@ -200,3 +200,43 @@ html {
         animation: none;
     }
 }
+
+/* Sampah laut yang menggenang: hanyut pelan, tak pernah benar-benar jatuh. */
+@keyframes trash-float {
+    from {
+        transform: translate3d(0, 0, 0) rotate(var(--tilt));
+    }
+    to {
+        transform: translate3d(var(--dx), var(--dy), 0) rotate(calc(var(--tilt) + var(--spin)));
+    }
+}
+
+.trash {
+    transform: rotate(var(--tilt));
+    animation: trash-float var(--dur) ease-in-out var(--delay) infinite alternate;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trash {
+        animation: none;
+    }
+}
+
+/* A new row on the live board slides in so the change is noticed. */
+@keyframes rt-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+.rt-enter {
+    animation: rt-enter 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rt-enter {
+        animation: none;
+    }
+}
