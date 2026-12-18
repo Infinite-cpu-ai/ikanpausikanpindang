@@ -28,7 +28,8 @@ function fakeSupabaseUser(string $email, ?string $confirmedAt = '2026-12-01T00:0
 it('shows the login page to guests', function () {
     $this->get(route('login'))
         ->assertOk()
-        ->assertSee('Kirim link masuk');
+        ->assertSee('Password')
+        ->assertSee('Masuk dengan Google');
 });
 
 it('creates a participant session from a valid Supabase token', function () {
@@ -89,4 +90,19 @@ it('serves a public privacy policy page', function () {
         ->assertSee('Kebijakan Privasi')
         ->assertSee('Supabase')
         ->assertSee('panitia@example.com');
+});
+
+it('uses the username chosen at registration as the display name', function () {
+    Http::fake([
+        'example.supabase.co/auth/v1/user' => Http::response([
+            'id' => '1b2c3d4e-0000-4000-8000-000000000001',
+            'email' => 'budi@example.com',
+            'email_confirmed_at' => '2026-12-01T00:00:00Z',
+            'user_metadata' => ['username' => 'budi_laut'],
+        ]),
+    ]);
+
+    $this->postJson(route('auth.session'), ['access_token' => 'valid-token'])->assertOk();
+
+    expect(User::firstWhere('email', 'budi@example.com')->name)->toBe('budi_laut');
 });

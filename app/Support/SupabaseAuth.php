@@ -40,7 +40,8 @@ class SupabaseAuth
             return null;
         }
 
-        $name = $response->json('user_metadata.full_name')
+        $name = $response->json('user_metadata.username')
+            ?? $response->json('user_metadata.full_name')
             ?? $response->json('user_metadata.name')
             ?? str($email)->before('@')->toString();
 

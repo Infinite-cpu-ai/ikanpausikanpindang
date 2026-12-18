@@ -2,6 +2,12 @@ import { supabase, isSupabaseConfigured } from './supabase';
 
 const form = document.querySelector('[data-login-form]');
 const emailInput = document.querySelector('[data-login-email]');
+const passwordInput = document.querySelector('[data-login-password]');
+const usernameInput = document.querySelector('[data-login-username]');
+const switchButton = document.querySelector('[data-login-switch]');
+const switchPrompt = document.querySelector('[data-switch-prompt]');
+const registerOnly = document.querySelector('[data-register-only]');
+const title = document.querySelector('[data-login-title]');
 const submitButton = document.querySelector('[data-login-submit]');
 const googleButton = document.querySelector('[data-login-google]');
 const message = document.querySelector('[data-login-message]');
@@ -23,7 +29,7 @@ const showMessage = (text, tone = 'info') => {
 
 const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
 if (hashParams.get('error_description')) {
-    showMessage('Link masuk sudah kedaluwarsa atau sudah dipakai. Minta link baru di bawah.', 'error');
+    showMessage('Login gagal atau sudah kedaluwarsa. Coba masuk lagi.', 'error');
     history.replaceState(null, '', window.location.pathname);
 }
 
@@ -80,23 +86,83 @@ if (!isSupabaseConfigured) {
         }
     });
 
+    let mode = 'login';
+
+    const setMode = (next) => {
+        mode = next;
+        const isRegister = next === 'register';
+
+        registerOnly?.classList.toggle('hidden', !isRegister);
+        usernameInput?.toggleAttribute('required', isRegister);
+        passwordInput?.setAttribute('autocomplete', isRegister ? 'new-password' : 'current-password');
+
+        if (submitButton) {
+            submitButton.textContent = isRegister ? 'Daftar' : 'Masuk';
+        }
+
+        if (switchButton) {
+            switchButton.textContent = isRegister ? 'Masuk' : 'Daftar';
+        }
+
+        if (switchPrompt) {
+            switchPrompt.textContent = isRegister ? 'Sudah punya akun?' : 'Belum punya akun?';
+        }
+
+        if (title) {
+            title.innerHTML = isRegister
+                ? 'Buat akun <span class="text-[#63d8f2]">baru.</span>'
+                : 'Masuk untuk <span class="text-[#63d8f2]">mendaftar.</span>';
+        }
+
+        message?.classList.add('hidden');
+    };
+
+    switchButton?.addEventListener('click', () => setMode(mode === 'login' ? 'register' : 'login'));
+
     form?.addEventListener('submit', async (event) => {
         event.preventDefault();
-        submitButton?.setAttribute('disabled', 'disabled');
 
-        const { error } = await supabase.auth.signInWithOtp({
-            email: emailInput.value.trim(),
-            options: { emailRedirectTo: `${window.location.origin}/masuk` },
-        });
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const username = usernameInput?.value.trim() ?? '';
 
-        if (error) {
-            submitButton?.removeAttribute('disabled');
-            showMessage('Link masuk gagal dikirim. Periksa emailmu lalu coba lagi.', 'error');
+        if (mode === 'register' && username.length < 3) {
+            showMessage('Username minimal 3 karakter.', 'error');
 
             return;
         }
 
-        showMessage(`Link masuk sudah dikirim ke ${emailInput.value.trim()}. Buka emailmu dan klik link-nya.`);
-        setTimeout(() => submitButton?.removeAttribute('disabled'), 30000);
+        if (password.length < 8) {
+            showMessage('Password minimal 8 karakter.', 'error');
+
+            return;
+        }
+
+        submitButton?.setAttribute('disabled', 'disabled');
+
+        const { data, error } =
+            mode === 'register'
+                ? await supabase.auth.signUp({ email, password, options: { data: { username, name: username } } })
+                : await supabase.auth.signInWithPassword({ email, password });
+
+        if (error) {
+            submitButton?.removeAttribute('disabled');
+            showMessage(
+                mode === 'register'
+                    ? error.message.toLowerCase().includes('already')
+                        ? 'Email ini sudah terdaftar. Silakan masuk.'
+                        : 'Pendaftaran gagal. Periksa data lalu coba lagi.'
+                    : 'Email atau password salah.',
+                'error',
+            );
+
+            return;
+        }
+
+        // Tanpa verifikasi email, signUp langsung membuat sesi dan onAuthStateChange melanjutkan.
+        if (mode === 'register' && !data.session) {
+            submitButton?.removeAttribute('disabled');
+            showMessage('Akun dibuat, tetapi masih menunggu verifikasi email. Hubungi panitia.', 'error');
+        }
     });
 }
