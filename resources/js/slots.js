@@ -1,3 +1,5 @@
+import { supabase } from './supabase';
+
 const cards = document.querySelectorAll('[data-slot-card]');
 
 if (cards.length > 0) {
@@ -38,22 +40,60 @@ if (cards.length > 0) {
         Object.entries(slots).forEach(([key, slot]) => apply(key, slot.remaining));
     };
 
-    // Terhubung ke /events (Server-Sent Events), seperti slide Week 11.
-    const eventSource = new EventSource('/events');
+    let eventSource = null;
 
-    eventSource.onopen = () => {
-        console.log('Connected to SSE');
-    };
-
-    eventSource.onerror = (e) => {
-        console.error('SSE Error:', e);
-    };
-
-    eventSource.onmessage = (event) => {
-        try {
-            applyAll(JSON.parse(event.data));
-        } catch (e) {
-            console.log('Realtime (raw):', event.data);
+    // Cadangan: /events (Server-Sent Events), dipakai kalau websocket Supabase gagal.
+    const startEventSource = () => {
+        if (eventSource) {
+            return;
         }
+
+        eventSource = new EventSource('/events');
+        eventSource.onopen = () => console.log('Connected to SSE');
+        eventSource.onerror = (e) => console.error('SSE Error:', e);
+        eventSource.onmessage = (event) => {
+            try {
+                applyAll(JSON.parse(event.data));
+            } catch (e) {
+                console.log('Realtime (raw):', event.data);
+            }
+        };
     };
+
+    const stopEventSource = () => {
+        eventSource?.close();
+        eventSource = null;
+    };
+
+    const syncOnce = () =>
+        fetch('/api/slots', { headers: { Accept: 'application/json' } })
+            .then((response) => response.json())
+            .then(applyAll)
+            .catch(() => {});
+
+    if (!supabase) {
+        startEventSource();
+    } else {
+        // Utama: Supabase Realtime postgres_changes pada tabel schedule_slots.
+        supabase
+            .channel('schedule_slots')
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'schedule_slots' }, (payload) => {
+                console.log('Realtime change:', payload);
+                const row = payload.new;
+
+                if (row?.schedule_key) {
+                    apply(row.schedule_key, Math.max(0, row.quota - row.registered_count));
+                }
+            })
+            .subscribe((status) => {
+                console.log('Realtime status:', status);
+
+                if (status === 'SUBSCRIBED') {
+                    stopEventSource();
+                    syncOnce();
+                } else if (['CHANNEL_ERROR', 'TIMED_OUT', 'CLOSED'].includes(status)) {
+                    startEventSource();
+                }
+            });
+    }
 }
