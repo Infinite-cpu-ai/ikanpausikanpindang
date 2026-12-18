@@ -4,7 +4,22 @@
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
 
-@theme {
+/*
+ * Golden-ratio palette from one main color (hue 191.8, HSB): main 70% brightness,
+ * accent hue - 137.5deg at 95%, light with saturation x 0.382 at 81%, dark at 26.7%.
+ * trench, deep and tide are darker and lighter steps of the same hue for depth.
+ */
+@theme static {
+    --color-trench: #02151a;
+    --color-deep: #03232b;
+    --color-abyss: #053844;
+    --color-tide: #075366;
+    --color-reef: #0c92b3;
+    --color-mist: #85c0cf;
+    --color-foam: #e8f6fa;
+    --color-sun: #f2dd10;
+    --color-sun-soft: #fff594;
+
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
@@ -146,6 +161,42 @@
     .wave-slide,
     .ocean-glow,
     .soft-float {
+        animation: none;
+    }
+}
+
+/* Browser surfaces carry the palette too. */
+::selection {
+    background: var(--color-sun);
+    color: var(--color-trench);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-sun);
+    outline-offset: 3px;
+}
+
+html {
+    scrollbar-color: var(--color-reef) var(--color-trench);
+}
+
+/* Light that moves across the seabed, drawn once and only translated. */
+@keyframes caustic-drift {
+    from {
+        transform: translate3d(-6%, -4%, 0) scale(1.15);
+    }
+    to {
+        transform: translate3d(6%, 4%, 0) scale(1.15);
+    }
+}
+
+.caustics {
+    animation: caustic-drift 22s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .caustics {
         animation: none;
     }
 }

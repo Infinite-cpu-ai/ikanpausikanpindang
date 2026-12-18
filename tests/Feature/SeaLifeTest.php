@@ -18,3 +18,10 @@ it('draws the decorative swimming sea life behind the registration form', functi
         ->assertOk()
         ->assertSee('data-sea-life', false);
 });
+
+it('shows the dive gauge and the caustic light on the home page', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('data-dive-gauge', false)
+        ->assertSee('data-caustics', false);
+});

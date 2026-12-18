@@ -16,7 +16,7 @@
 
 <div data-sea-life class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
     @foreach ($swimmers as $swimmer)
-        <div class="swim {{ $swimmer['reverse'] ? 'swim-reverse' : '' }} absolute left-0 {{ $swimmer['width'] }} {{ $swimmer['opacity'] }} text-[#8deaff]"
+        <div class="swim {{ $swimmer['reverse'] ? 'swim-reverse' : '' }} absolute left-0 {{ $swimmer['width'] }} {{ $swimmer['opacity'] }} text-mist"
              style="top: {{ $swimmer['top'] }}; --swim-duration: {{ $swimmer['duration'] }}s; --swim-delay: {{ $swimmer['delay'] }}s; --rest-x: {{ $swimmer['rest'] }};">
             <div @class(['-scale-x-100' => $swimmer['reverse']])>
                 @if ($swimmer['shape'] === 'whale')

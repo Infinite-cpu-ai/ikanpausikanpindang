@@ -7,12 +7,11 @@
         <title>Kebijakan Privasi - {{ config('app.name', 'Ikanpausikanpindang') }}</title>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen overflow-x-hidden bg-[#021426] text-white antialiased">
+    <body class="min-h-screen overflow-x-hidden bg-trench text-white antialiased">
         <x-site-nav />
 
         <main class="mx-auto max-w-3xl px-6 py-14">
-            <p class="text-sm font-bold uppercase tracking-[0.25em] text-[#63d8f2]">Privasi</p>
-            <h1 class="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl">Kebijakan Privasi</h1>
+            <h1 class="font-serif text-4xl font-bold leading-tight sm:text-5xl">Kebijakan Privasi</h1>
             <p class="mt-4 text-white/60">Berlaku untuk pendaftaran peserta {{ $event['name'] }}, {{ $event['date_range'] }} di {{ $event['location'] }}.</p>
 
             <div class="mt-10 space-y-9 text-base leading-7 text-white/80">
@@ -54,7 +53,7 @@
 
                 <section>
                     <h2 class="font-serif text-2xl font-bold text-white">Hakmu</h2>
-                    <p class="mt-3">Kamu dapat meminta salinan, perbaikan, atau penghapusan datamu dengan menghubungi kami di <a href="mailto:{{ config('mail.from.address') }}" class="text-[#63d8f2] underline underline-offset-4">{{ config('mail.from.address') }}</a>.</p>
+                    <p class="mt-3">Kamu dapat meminta salinan, perbaikan, atau penghapusan datamu dengan menghubungi kami di <a href="mailto:{{ config('mail.from.address') }}" class="text-mist underline underline-offset-4">{{ config('mail.from.address') }}</a>.</p>
                 </section>
 
                 <section>
@@ -64,6 +63,6 @@
             </div>
         </main>
 
-        <footer class="bg-[#031c35] px-6 py-8 text-center text-sm text-white/55"><p>© {{ date('Y') }} Ikanpausikanpindang · Laut Bercerita 2027</p></footer>
+        <footer class="bg-deep px-6 py-8 text-center text-sm text-white/55"><p>© {{ date('Y') }} Ikanpausikanpindang · Laut Bercerita 2027</p></footer>
     </body>
 </html>

@@ -21,3 +21,30 @@ if (menu instanceof HTMLElement && menuToggle instanceof HTMLButtonElement) {
         link.addEventListener('click', closeMenu);
     });
 }
+
+const diveGauge = document.querySelector('[data-dive-gauge]');
+const diveDepth = document.querySelector('[data-dive-depth]');
+
+if (diveGauge && diveDepth) {
+    const maxDepth = 30;
+    let frame = 0;
+
+    const update = () => {
+        frame = 0;
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+
+        diveDepth.textContent = String(Math.round(progress * maxDepth));
+    };
+
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (frame === 0) {
+                frame = requestAnimationFrame(update);
+            }
+        },
+        { passive: true },
+    );
+    update();
+}

@@ -6,6 +6,6 @@ test('the application returns a successful response', function () {
     $response
         ->assertOk()
         ->assertSee('Laut Bercerita 2027')
-        ->assertSee('Agenda utama')
+        ->assertSee('Ikuti alirannya.')
         ->assertSee('Daftar acara');
 });
