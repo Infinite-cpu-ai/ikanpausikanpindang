@@ -24,7 +24,7 @@
             <div class="relative mx-auto max-w-6xl">
                 <div class="text-center">
                     <p class="inline-flex rounded-full border border-[#63d8f2]/30 bg-[#63d8f2]/10 px-4 py-2 text-sm font-bold uppercase tracking-[0.25em] text-[#a6f0ff]">Registrasi peserta</p>
-                    <h1 class="mt-5 font-serif text-4xl font-bold leading-tight sm:text-6xl">Amankan tempatmu di <span class="text-[#63d8f2]">Laut Bercerita.</span></h1>
+                    <h1 class="mt-5 font-serif text-4xl font-bold leading-tight text-balance sm:text-6xl">Amankan tempatmu di <span class="block text-[#63d8f2]">Laut Bercerita.</span></h1>
                     <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/70">Isi data berikut untuk ikut festival laut, budaya pesisir, dan konservasi pada {{ $event['date_range'] }} di {{ $event['location'] }}.</p>
                 </div>
 
