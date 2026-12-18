@@ -3,8 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Form registrasi Laut Bercerita 2026 bersama Ikanpausikanpindang.">
-        <title>Daftar Laut Bercerita 2026 - {{ config('app.name', 'Ikanpausikanpindang') }}</title>
+        <meta name="description" content="Form registrasi Laut Bercerita 2027 bersama Ikanpausikanpindang.">
+        <title>Daftar Laut Bercerita 2027 - {{ config('app.name', 'Ikanpausikanpindang') }}</title>
         @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/slots.js'])
     </head>
     <body class="min-h-screen overflow-x-hidden bg-[#021426] text-white antialiased">
@@ -182,7 +182,7 @@
             </div>
         </main>
 
-        <footer class="bg-[#031c35] px-6 py-8 text-center text-sm text-white/55"><p>© {{ date('Y') }} Ikanpausikanpindang · Laut Bercerita 2026 · <a href="{{ route('privacy') }}" class="underline decoration-white/30 underline-offset-4 transition hover:text-[#63d8f2]">Kebijakan privasi</a></p></footer>
+        <footer class="bg-[#031c35] px-6 py-8 text-center text-sm text-white/55"><p>© {{ date('Y') }} Ikanpausikanpindang · Laut Bercerita 2027 · <a href="{{ route('privacy') }}" class="underline decoration-white/30 underline-offset-4 transition hover:text-[#63d8f2]">Kebijakan privasi</a></p></footer>
         <script>
             document.getElementById('gender')?.addEventListener('change', (event) => {
                 const wrapper = document.getElementById('gender-other-wrapper');

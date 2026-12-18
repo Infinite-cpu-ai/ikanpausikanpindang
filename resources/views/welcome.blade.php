@@ -3,8 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Laut Bercerita 2026 - festival laut, budaya pesisir, dan konservasi bersama Ikanpausikanpindang.">
-        <title>Laut Bercerita 2026 - {{ config('app.name', 'Ikanpausikanpindang') }}</title>
+        <meta name="description" content="Laut Bercerita 2027 - festival laut, budaya pesisir, dan konservasi bersama Ikanpausikanpindang.">
+        <title>Laut Bercerita 2027 - {{ config('app.name', 'Ikanpausikanpindang') }}</title>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen overflow-x-hidden bg-[#031c35] text-white antialiased">
@@ -40,7 +40,7 @@
                         <div class="absolute -inset-8 rounded-full bg-[#63d8f2]/20 blur-3xl"></div>
                         <div class="relative rounded-[2rem] border border-white/20 bg-white/10 p-4 shadow-2xl backdrop-blur-sm">
                             <div class="flex min-h-[700px] flex-col justify-between overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-[#107da0] via-[#075273] to-[#032744] p-7 sm:min-h-[760px]">
-                                <div class="flex justify-between text-xs font-bold uppercase tracking-widest text-[#a6f0ff]"><span>LB / 26</span><span aria-hidden="true">●</span></div>
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-widest text-[#a6f0ff]"><span>LB / 27</span><span aria-hidden="true">●</span></div>
                                 <div class="py-8"><img src="{{ asset('images/ikanpausikanpindang-mascot.jpeg') }}" alt="Maskot Ikanpausikanpindang" class="mx-auto mb-7 h-48 w-48 rounded-full border-4 border-[#a6f0ff]/80 object-cover shadow-xl sm:h-56 sm:w-56"><p class="font-serif text-3xl font-bold leading-tight sm:text-4xl">Temui laut dari sisi yang berbeda.</p></div>
                                 <div class="border-t border-white/20 pt-4 text-sm text-white/65">{{ $event['location'] }}<br>{{ $event['date_range'] }} · 08.00–21.00 WIB</div>
                             </div>
@@ -93,6 +93,6 @@
             </section>
         </main>
 
-        <footer class="bg-[#031c35] px-6 py-8 text-center text-sm text-white/55"><p>© {{ date('Y') }} Ikanpausikanpindang · Laut Bercerita 2026 · <a href="{{ route('privacy') }}" class="underline decoration-white/30 underline-offset-4 transition hover:text-[#63d8f2]">Kebijakan privasi</a></p></footer>
+        <footer class="bg-[#031c35] px-6 py-8 text-center text-sm text-white/55"><p>© {{ date('Y') }} Ikanpausikanpindang · Laut Bercerita 2027 · <a href="{{ route('privacy') }}" class="underline decoration-white/30 underline-offset-4 transition hover:text-[#63d8f2]">Kebijakan privasi</a></p></footer>
     </body>
 </html>

@@ -44,7 +44,7 @@ it('sends a confirmation email for valid registration data', function () {
     $response = $this->actingAs(User::factory()->create(['email' => 'budi@example.com']))->post('/pendaftaran', $registration);
 
     $response->assertRedirect();
-    $response->assertRedirectContains('/pendaftaran/tiket/LB26-');
+    $response->assertRedirectContains('/pendaftaran/tiket/LB27-');
     Mail::assertSent(RegistrationConfirmation::class, function (RegistrationConfirmation $mail) use ($registration): bool {
         return $mail->hasTo($registration['email'])
             && $mail->registration['name'] === $registration['name']
@@ -101,7 +101,7 @@ it('accepts a custom gender label when other is selected', function () {
     $response = $this->actingAs(User::factory()->create(['email' => 'budi@example.com']))->post('/pendaftaran', $registration);
 
     $response
-        ->assertRedirectContains('/pendaftaran/tiket/LB26-')
+        ->assertRedirectContains('/pendaftaran/tiket/LB27-')
         ->assertSessionHasNoErrors();
 });
 
@@ -113,10 +113,10 @@ it('renders a polished confirmation email with registration details', function (
         'gender' => 'male',
         'schedule' => ['sunday-14-morning'],
         'notes' => 'Saya siap bergabung.',
-        'ticket_code' => 'LB26-TEST1234',
+        'ticket_code' => 'LB27-TEST1234',
     ];
 
-    $registration['ticket_code'] = 'LB26-TEST1234';
+    $registration['ticket_code'] = 'LB27-TEST1234';
     $html = (new RegistrationConfirmation($registration))->render();
 
     expect($html)
@@ -124,7 +124,7 @@ it('renders a polished confirmation email with registration details', function (
         ->toContain('IKANPAUS')
         ->toContain('IKANPINDANG')
         ->toContain('Festival laut &amp; konservasi')
-        ->toContain('LB26-TEST1234')
+        ->toContain('LB27-TEST1234')
         ->toContain('Buka tiket invitation')
         ->toContain('Pendaftaran berhasil!')
         ->toContain('Registrasi &amp; sarapan pesisir')

@@ -40,7 +40,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/tiket-saya', [RegistrationController::class, 'mine'])
         ->name('registrations.mine');
     Route::get('/pendaftaran/tiket/{ticketCode}', [RegistrationController::class, 'ticket'])
-        ->where('ticketCode', 'LB26-[A-Z0-9]{8}')
+        ->where('ticketCode', 'LB[0-9]{2}-[A-Z0-9]{8}')
         ->name('registrations.ticket');
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {

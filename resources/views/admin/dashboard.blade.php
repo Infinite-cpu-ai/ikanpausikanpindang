@@ -27,7 +27,7 @@
                 <p class="mt-1 text-sm text-white/60">Masukkan kode tiket dari peserta saat registrasi ulang.</p>
                 <form method="POST" action="{{ route('admin.check-in') }}" class="mt-4 flex flex-col gap-3 sm:flex-row">
                     @csrf
-                    <input name="ticket_code" value="{{ old('ticket_code') }}" required maxlength="13" placeholder="LB26-ABCD1234" autocomplete="off" class="block w-full rounded-xl border border-white/15 bg-[#031c35]/60 px-4 py-3 font-mono uppercase text-white placeholder:text-white/35 outline-none focus:border-[#63d8f2] focus:ring-2 focus:ring-[#63d8f2]/20">
+                    <input name="ticket_code" value="{{ old('ticket_code') }}" required maxlength="13" placeholder="LB27-ABCD1234" autocomplete="off" class="block w-full rounded-xl border border-white/15 bg-[#031c35]/60 px-4 py-3 font-mono uppercase text-white placeholder:text-white/35 outline-none focus:border-[#63d8f2] focus:ring-2 focus:ring-[#63d8f2]/20">
                     <button type="submit" class="rounded-full bg-[#f7c95c] px-6 py-3 font-bold text-[#032744] transition hover:bg-[#ffe18d]">Check-in</button>
                 </form>
                 @error('ticket_code')<p class="mt-2 text-sm text-red-300">{{ $message }}</p>@enderror

@@ -9,19 +9,19 @@ uses(RefreshDatabase::class);
 it('keeps the admin panel away from guests and participants', function () {
     $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
     $this->actingAs(User::factory()->create())->get(route('admin.dashboard'))->assertForbidden();
-    $this->actingAs(User::factory()->create())->post(route('admin.check-in'), ['ticket_code' => 'LB26-ABCD1234'])->assertForbidden();
+    $this->actingAs(User::factory()->create())->post(route('admin.check-in'), ['ticket_code' => 'LB27-ABCD1234'])->assertForbidden();
 });
 
 it('shows registrations and quotas to admins', function () {
     $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
     Registration::create([
-        'ticket_code' => 'LB26-ABCD1234', 'name' => 'Budi Santoso', 'email' => 'budi@example.com',
+        'ticket_code' => 'LB27-ABCD1234', 'name' => 'Budi Santoso', 'email' => 'budi@example.com',
         'phone' => '0812', 'gender' => 'male', 'schedule' => ['monday-15'],
     ]);
 
     $this->actingAs($admin)->get(route('admin.dashboard'))
         ->assertOk()
-        ->assertSee('LB26-ABCD1234')
+        ->assertSee('LB27-ABCD1234')
         ->assertSee('Budi Santoso')
         ->assertSee('Kuota per kegiatan');
 });
@@ -29,15 +29,15 @@ it('shows registrations and quotas to admins', function () {
 it('checks a participant in once', function () {
     $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
     $registration = Registration::create([
-        'ticket_code' => 'LB26-ABCD1234', 'name' => 'Budi Santoso', 'email' => 'budi@example.com',
+        'ticket_code' => 'LB27-ABCD1234', 'name' => 'Budi Santoso', 'email' => 'budi@example.com',
         'phone' => '0812', 'gender' => 'male', 'schedule' => ['monday-15'],
     ]);
 
-    $this->actingAs($admin)->post(route('admin.check-in'), ['ticket_code' => 'lb26-abcd1234'])
+    $this->actingAs($admin)->post(route('admin.check-in'), ['ticket_code' => 'lb27-abcd1234'])
         ->assertSessionHas('status', 'Check-in berhasil: Budi Santoso.');
     $firstCheckIn = $registration->fresh()->checked_in_at;
 
-    $this->actingAs($admin)->post(route('admin.check-in'), ['ticket_code' => 'LB26-ABCD1234']);
+    $this->actingAs($admin)->post(route('admin.check-in'), ['ticket_code' => 'LB27-ABCD1234']);
 
     expect($firstCheckIn)->not->toBeNull()
         ->and($registration->fresh()->checked_in_at->equalTo($firstCheckIn))->toBeTrue();
@@ -46,7 +46,7 @@ it('checks a participant in once', function () {
 it('reports unknown and malformed ticket codes', function () {
     $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
 
-    $this->actingAs($admin)->post(route('admin.check-in'), ['ticket_code' => 'LB26-ZZZZZZZZ'])
+    $this->actingAs($admin)->post(route('admin.check-in'), ['ticket_code' => 'LB27-ZZZZZZZZ'])
         ->assertSessionHasErrors('ticket_code');
     $this->actingAs($admin)->post(route('admin.check-in'), ['ticket_code' => 'salah'])
         ->assertSessionHasErrors('ticket_code');

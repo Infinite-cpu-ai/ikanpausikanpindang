@@ -14,9 +14,9 @@ class CheckInController extends Controller
         $request->merge(['ticket_code' => strtoupper(trim((string) $request->input('ticket_code')))]);
 
         $validated = $request->validate([
-            'ticket_code' => ['required', 'string', 'regex:/^LB26-[A-Z0-9]{8}$/'],
+            'ticket_code' => ['required', 'string', 'regex:/^LB[0-9]{2}-[A-Z0-9]{8}$/'],
         ], [
-            'ticket_code.regex' => 'Format kode tiket tidak valid. Contoh: LB26-ABCD1234.',
+            'ticket_code.regex' => 'Format kode tiket tidak valid. Contoh: LB27-ABCD1234.',
         ]);
 
         $registration = Registration::where('ticket_code', $validated['ticket_code'])->first();

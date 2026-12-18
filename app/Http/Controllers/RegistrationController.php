@@ -76,7 +76,7 @@ class RegistrationController extends Controller
         $data = $request->validated();
         $data['email'] = $user->email;
         $data['user_id'] = $user->id;
-        $data['ticket_code'] = 'LB26-'.Str::upper(Str::random(8));
+        $data['ticket_code'] = config('event.ticket_prefix').'-'.Str::upper(Str::random(8));
 
         try {
             $registration = $this->reserveSlotsAndRegister($data);

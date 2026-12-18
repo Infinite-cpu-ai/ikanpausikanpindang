@@ -39,7 +39,7 @@ it('takes one seat for every chosen schedule', function () {
 
     $this->actingAs(User::factory()->create())
         ->post('/pendaftaran', registrationPayload(['schedule' => ['sunday-14-morning', 'monday-15']]))
-        ->assertRedirectContains('/pendaftaran/tiket/LB26-');
+        ->assertRedirectContains('/pendaftaran/tiket/LB27-');
 
     expect(ScheduleSlot::where('schedule_key', 'sunday-14-morning')->value('registered_count'))->toBe(1)
         ->and(ScheduleSlot::where('schedule_key', 'monday-15')->value('registered_count'))->toBe(1)
@@ -77,7 +77,7 @@ it('allows only one registration per account', function () {
 
     $this->actingAs($user)->post('/pendaftaran', registrationPayload());
     $this->actingAs($user->fresh())->post('/pendaftaran', registrationPayload(['schedule' => ['monday-15']]))
-        ->assertRedirectContains('/pendaftaran/tiket/LB26-');
+        ->assertRedirectContains('/pendaftaran/tiket/LB27-');
 
     expect(Registration::count())->toBe(1)
         ->and(ScheduleSlot::where('schedule_key', 'monday-15')->value('registered_count'))->toBe(0);
