@@ -10,6 +10,7 @@
     <body class="min-h-screen overflow-x-hidden bg-[#021426] text-white antialiased">
         <main class="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-6 py-14">
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_10%_0%,#0b86a4_0%,transparent_32%),radial-gradient(circle_at_90%_35%,#075273_0%,transparent_34%),linear-gradient(180deg,#031c35_0%,#06385a_58%,#021426_100%)]"></div>
+            <x-sea-life />
             <div class="relative w-full max-w-md rounded-[2rem] border border-white/20 bg-[#082f4d]/80 p-8 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-10">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 font-serif text-lg font-bold tracking-tight">
                     <img src="{{ asset('images/ikanpausikanpindang-mascot.jpeg') }}" alt="Maskot Ikanpausikanpindang" class="h-10 w-10 rounded-full border border-[#63d8f2]/60 object-cover">

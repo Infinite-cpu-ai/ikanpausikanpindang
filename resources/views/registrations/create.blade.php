@@ -19,6 +19,7 @@
             <div class="bubble bubble-delay-1 absolute right-[16%] top-48 h-3 w-3 rounded-full border border-white/60"></div>
             <div class="bubble bubble-delay-2 absolute bottom-28 left-[27%] h-5 w-5 rounded-full border border-white/40"></div>
             <div class="bubble bubble-delay-3 absolute bottom-48 right-[30%] h-2 w-2 rounded-full border border-white/70"></div>
+            <x-sea-life />
 
             <div class="relative mx-auto max-w-6xl">
                 <div class="text-center">

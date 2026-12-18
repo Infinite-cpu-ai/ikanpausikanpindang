@@ -93,7 +93,54 @@
     animation: wave-slide 18s linear infinite;
 }
 
+@keyframes swim-right {
+    from {
+        transform: translate3d(-130%, 0, 0);
+    }
+    to {
+        transform: translate3d(calc(100vw + 30%), 0, 0);
+    }
+}
+
+@keyframes swim-left {
+    from {
+        transform: translate3d(calc(100vw + 30%), 0, 0);
+    }
+    to {
+        transform: translate3d(-130%, 0, 0);
+    }
+}
+
+@keyframes swim-bob {
+    0%, 100% {
+        transform: translateY(0) rotate(-1.5deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(1.5deg);
+    }
+}
+
+.swim {
+    animation: swim-right var(--swim-duration, 60s) linear var(--swim-delay, 0s) infinite;
+    will-change: transform;
+}
+
+.swim-reverse {
+    animation-name: swim-left;
+}
+
+.swim-bob {
+    animation: swim-bob var(--bob-duration, 7s) ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .swim,
+    .swim-reverse {
+        animation: none;
+        transform: translate3d(var(--rest-x, 20vw), 0, 0);
+    }
+
+    .swim-bob,
     .ocean-drift,
     .bubble,
     .wave-slide,
