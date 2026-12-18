@@ -8,15 +8,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen overflow-x-hidden bg-[#021426] text-white antialiased">
-        <header class="border-b border-white/10 bg-[#021426]/75">
-            <nav class="mx-auto flex max-w-3xl items-center justify-between px-6 py-5" aria-label="Navigasi utama">
-                <a href="{{ route('home') }}" class="flex items-center gap-3 font-serif text-xl font-bold tracking-tight">
-                    <img src="{{ asset('images/ikanpausikanpindang-mascot.jpeg') }}" alt="Maskot Ikanpausikanpindang" class="h-11 w-11 rounded-full border border-[#63d8f2]/60 object-cover">
-                    <span>ikanpaus<span class="text-[#63d8f2]">ikanpindang</span></span>
-                </a>
-                <a href="{{ route('registrations.create') }}" class="rounded-full bg-[#f7c95c] px-4 py-2 text-sm font-semibold text-[#032744]">Daftar</a>
-            </nav>
-        </header>
+        <x-site-nav />
 
         <main class="mx-auto max-w-3xl px-6 py-14">
             <p class="text-sm font-bold uppercase tracking-[0.25em] text-[#63d8f2]">Privasi</p>

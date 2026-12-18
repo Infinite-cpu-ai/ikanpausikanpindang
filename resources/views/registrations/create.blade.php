@@ -8,23 +8,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/slots.js'])
     </head>
     <body class="min-h-screen overflow-x-hidden bg-[#021426] text-white antialiased">
-        <header class="relative z-30 border-b border-white/10 bg-[#021426]/75 backdrop-blur-xl">
-            <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8" aria-label="Navigasi utama">
-                <a href="{{ route('home') }}" class="flex items-center gap-3 font-serif text-xl font-bold tracking-tight">
-                    <img src="{{ asset('images/ikanpausikanpindang-mascot.jpeg') }}" alt="Maskot Ikanpausikanpindang" class="h-11 w-11 rounded-full border border-[#63d8f2]/60 object-cover">
-                    <span>ikanpaus<span class="text-[#63d8f2]">ikanpindang</span></span>
-                </a>
-                <div class="flex items-center gap-6 text-sm font-semibold text-white/75">
-                    <a href="{{ route('home') }}#acara" class="hidden transition hover:text-[#63d8f2] sm:block">Tentang acara</a>
-                    <a href="{{ route('home') }}#jadwal" class="hidden transition hover:text-[#63d8f2] sm:block">Jadwal</a>
-                    <a href="{{ route('registrations.mine') }}" class="rounded-full bg-[#f7c95c] px-4 py-2 text-[#032744]">Tiket saya</a>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="transition hover:text-[#63d8f2]">Keluar</button>
-                    </form>
-                </div>
-            </nav>
-        </header>
+        <x-site-nav />
 
         <main class="relative isolate overflow-hidden px-6 py-14 sm:py-20 lg:px-8">
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_10%_0%,#0b86a4_0%,transparent_32%),radial-gradient(circle_at_90%_35%,#075273_0%,transparent_34%),linear-gradient(180deg,#031c35_0%,#06385a_58%,#021426_100%)]"></div>
