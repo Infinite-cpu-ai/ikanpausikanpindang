@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\RegistrationRequest;
-use App\Mail\RegistrationConfirmation;
 use App\Models\Registration;
 use App\Models\ScheduleActivity;
 use App\Models\ScheduleAttendee;
@@ -12,12 +11,9 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
-use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class RegistrationController extends Controller
 {
@@ -84,23 +80,6 @@ class RegistrationController extends Controller
             $registration = $this->reserveSlotsAndRegister($data);
         } catch (UniqueConstraintViolationException) {
             return to_route('registrations.mine');
-        }
-
-        try {
-            Mail::to($registration->email)->send(new RegistrationConfirmation($registration->only([
-                'ticket_code', 'name', 'email', 'phone', 'gender', 'gender_other', 'schedule', 'notes',
-            ])));
-        } catch (TransportExceptionInterface $exception) {
-            Log::error('Registration confirmation email could not be sent.', [
-                'email' => $registration->email,
-                'exception' => $exception,
-            ]);
-
-            $this->releaseSlotsAndForget($registration);
-
-            return back()
-                ->withInput()
-                ->withErrors(['email' => 'Pendaftaran belum selesai karena email konfirmasi gagal dikirim. Coba lagi beberapa saat lagi.']);
         }
 
         return to_route('registrations.ticket', ['ticketCode' => $registration->ticket_code]);

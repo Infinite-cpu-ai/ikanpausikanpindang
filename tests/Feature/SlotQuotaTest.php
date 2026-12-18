@@ -1,6 +1,5 @@
 <?php
 
-use App\Mail\RegistrationConfirmation;
 use App\Models\Registration;
 use App\Models\ScheduleActivity;
 use App\Models\ScheduleAttendee;
@@ -91,7 +90,7 @@ it('uses the login email instead of a submitted email', function () {
 
     $this->actingAs($user)->post('/pendaftaran', registrationPayload(['email' => 'orang-lain@example.com']));
 
-    Mail::assertSent(RegistrationConfirmation::class, fn ($mail) => $mail->hasTo('asli@example.com'));
+    Mail::assertNothingSent();
     expect(Registration::first()->email)->toBe('asli@example.com');
 });
 

@@ -36,7 +36,7 @@
                             <div class="relative flex flex-col gap-8 border-b border-white/15 pb-8 lg:flex-row lg:items-start lg:justify-between">
                                 <div>
                                     <h2 class="font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">Pendaftaran berhasil!</h2>
-                                    <p class="mt-4 max-w-2xl text-base leading-7 text-white/70">Tiketmu sudah siap. Email konfirmasi juga telah dikirim ke <strong class="text-mist">{{ $ticket['email'] }}</strong>.</p>
+                                    <p class="mt-4 max-w-2xl text-base leading-7 text-white/70">Tiketmu sudah siap. Simpan kode tiket di bawah dan tunjukkan ke panitia saat check-in. Tiket ini juga selalu bisa dibuka lagi lewat menu <strong class="text-mist">Tiket saya</strong>.</p>
                                 </div>
                                 <div class="shrink-0 rounded-3xl border-2 border-sun/70 bg-sun/15 px-6 py-5 lg:min-w-64 lg:text-right">
                                     <p class="text-xs font-bold uppercase tracking-[0.25em] text-sun">Kode tiket</p>

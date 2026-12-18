@@ -6,7 +6,6 @@ use App\Models\ScheduleSlot;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
-use Symfony\Component\Mailer\Exception\TransportException;
 
 uses(RefreshDatabase::class);
 
@@ -28,7 +27,7 @@ it('renders the registration form', function () {
         ->assertSee('Kirim pendaftaran');
 });
 
-it('sends a confirmation email for valid registration data', function () {
+it('registers valid data without needing a confirmation email', function () {
     Mail::fake();
 
     $registration = [
@@ -45,11 +44,7 @@ it('sends a confirmation email for valid registration data', function () {
 
     $response->assertRedirect();
     $response->assertRedirectContains('/pendaftaran/tiket/LB27-');
-    Mail::assertSent(RegistrationConfirmation::class, function (RegistrationConfirmation $mail) use ($registration): bool {
-        return $mail->hasTo($registration['email'])
-            && $mail->registration['name'] === $registration['name']
-            && $mail->registration['schedule'] === $registration['schedule'];
-    });
+    Mail::assertNothingSent();
 
     $storedRegistration = Registration::where('email', $registration['email'])->first();
     expect($storedRegistration)->not->toBeNull();
@@ -64,10 +59,8 @@ it('sends a confirmation email for valid registration data', function () {
         ->toBe('🌊 Halo Budi Santoso, pendaftaran kamu berhasil 🫧');
 });
 
-it('returns a useful form error when confirmation email delivery fails', function () {
-    Mail::shouldReceive('to')->once()->andThrow(
-        new TransportException('SMTP unavailable')
-    );
+it('completes the registration even when the mailer is unavailable', function () {
+    Mail::shouldReceive('to')->never();
 
     $response = $this->actingAs(User::factory()->create())->from('/pendaftaran')->post('/pendaftaran', [
         'name' => 'Budi Santoso',
@@ -77,12 +70,10 @@ it('returns a useful form error when confirmation email delivery fails', functio
         'agree' => '1',
     ]);
 
-    $response
-        ->assertRedirect('/pendaftaran')
-        ->assertSessionHasErrors('email');
+    $response->assertRedirectContains('/pendaftaran/tiket/LB27-')->assertSessionHasNoErrors();
 
-    expect(Registration::count())->toBe(0)
-        ->and(ScheduleSlot::where('schedule_key', 'sunday-14-morning')->value('registered_count'))->toBe(0);
+    expect(Registration::count())->toBe(1)
+        ->and(ScheduleSlot::where('schedule_key', 'sunday-14-morning')->value('registered_count'))->toBe(1);
 });
 
 it('accepts a custom gender label when other is selected', function () {
