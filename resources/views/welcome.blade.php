@@ -56,14 +56,61 @@
 
             <section id="acara" class="bg-[#e9fbff] py-20 text-[#032744] lg:py-28">
                 <div class="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div class="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-                        <div><p class="text-sm font-bold uppercase tracking-[0.25em] text-[#0b86a4]">Tentang acara</p><h2 class="mt-4 font-serif text-4xl font-bold leading-tight sm:text-5xl">Satu akhir pekan. Banyak cerita.</h2></div>
-                        <p class="max-w-2xl text-lg leading-8 text-[#032744]/65">Laut Bercerita adalah ruang temu untuk siapa pun yang ingin mengenal laut lebih dekat. Ikuti lokakarya, pertunjukan, jelajah kuliner, dan aksi nyata bersama komunitas pesisir.</p>
+                    <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end lg:gap-12">
+                        <h2 class="font-serif text-4xl font-bold leading-tight text-balance sm:text-5xl">Satu akhir pekan. Banyak cerita.</h2>
+                        <p class="max-w-2xl text-lg leading-8 text-[#032744]/70">Laut Bercerita adalah ruang temu untuk siapa pun yang ingin mengenal laut lebih dekat. Ikuti lokakarya, pertunjukan, jelajah kuliner, dan aksi nyata bersama komunitas pesisir.</p>
                     </div>
-                    <div class="mt-12 grid gap-5 md:grid-cols-3">
-                        <article class="rounded-3xl bg-white p-7 shadow-lg shadow-[#0b86a4]/10"><span class="text-4xl" aria-hidden="true">🤿</span><h3 class="mt-8 font-serif text-2xl font-bold">Jelajah bawah laut</h3><p class="mt-3 leading-7 text-[#032744]/60">Kenali ekosistem terumbu karang bersama penyelam dan pegiat konservasi.</p></article>
-                        <article class="rounded-3xl bg-[#bceff8] p-7"><span class="text-4xl" aria-hidden="true">🎶</span><h3 class="mt-8 font-serif text-2xl font-bold">Senja di pesisir</h3><p class="mt-3 leading-7 text-[#032744]/60">Nikmati musik, cerita nelayan, dan langit senja dengan komunitas baru.</p></article>
-                        <article class="rounded-3xl bg-[#06385a] p-7 text-white"><span class="text-4xl" aria-hidden="true">♻️</span><h3 class="mt-8 font-serif text-2xl font-bold">Aksi biru</h3><p class="mt-3 leading-7 text-white/65">Bawa pulang kebiasaan kecil yang berdampak besar untuk laut kita.</p></article>
+
+                    <div class="mt-14 grid overflow-hidden rounded-[2rem] shadow-xl shadow-[#032744]/15 md:grid-cols-3">
+                        <article class="group relative flex min-h-[27rem] flex-col justify-between bg-gradient-to-b from-[#fff3cf] via-[#cdf3fb] to-[#a9e6f2] p-8 text-[#032744] lg:p-10">
+                            <p class="font-mono text-sm font-medium tabular-nums text-[#075273]">0 m <span class="font-sans text-[#075273]/80">· permukaan</span></p>
+                            <svg class="my-8 h-36 w-36 text-[#075273] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:-translate-y-1" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M30 70a30 30 0 0 1 60 0"/>
+                                <path d="M60 22v8M27 34l6 6M93 34l-6 6M13 58h8M99 58h8"/>
+                                <path d="M8 82c9-7 18-7 27 0s18 7 27 0 18-7 27 0 18 7 21 3"/>
+                                <path d="M20 97c8-6 16-6 24 0s16 6 24 0 16-6 24 0"/>
+                                <path d="M36 111c6-4 12-4 18 0s12 4 18 0"/>
+                            </svg>
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold">Senja di pesisir</h3>
+                                <p class="mt-3 leading-7 text-[#032744]/75">Nikmati musik, cerita nelayan, dan langit senja dengan komunitas baru.</p>
+                            </div>
+                        </article>
+
+                        <article class="group relative flex min-h-[27rem] flex-col justify-between bg-gradient-to-b from-[#0b7390] to-[#064f6e] p-8 text-white lg:p-10">
+                            <p class="font-mono text-sm font-medium tabular-nums text-[#c9f6ff]">10 m <span class="font-sans text-[#c9f6ff]/85">· perairan dangkal</span></p>
+                            <svg class="my-8 h-36 w-36 text-[#c9f6ff] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:-translate-y-1" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <ellipse cx="60" cy="68" rx="21" ry="26"/>
+                                <path d="M60 42v52M40 58h40M42 78h36"/>
+                                <circle cx="60" cy="30" r="8"/>
+                                <path d="M40 54c-13-3-22 1-26 9 9 5 19 3 27-3M80 54c13-3 22 1 26 9-9 5-19 3-27-3"/>
+                                <path d="M43 88c-7 3-11 9-11 15 8 0 14-4 18-10M77 88c7 3 11 9 11 15-8 0-14-4-18-10"/>
+                                <path d="M60 94v10"/>
+                            </svg>
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold">Aksi biru</h3>
+                                <p class="mt-3 leading-7 text-white/90">Bawa pulang kebiasaan kecil yang berdampak besar untuk laut kita.</p>
+                            </div>
+                        </article>
+
+                        <article class="group relative flex min-h-[27rem] flex-col justify-between overflow-hidden bg-gradient-to-b from-[#06385a] to-[#021426] p-8 text-white lg:p-10">
+                            <span class="bubble absolute bottom-10 right-[22%] h-2.5 w-2.5 rounded-full border border-white/60" aria-hidden="true"></span>
+                            <span class="bubble bubble-delay-2 absolute bottom-6 right-[40%] h-1.5 w-1.5 rounded-full border border-white/60" aria-hidden="true"></span>
+                            <p class="font-mono text-sm font-medium tabular-nums text-[#8deaff]">30 m <span class="font-sans text-[#8deaff]/85">· terumbu karang</span></p>
+                            <svg class="relative my-8 h-36 w-36 text-[#63d8f2] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:-translate-y-1" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M10 108h100"/>
+                                <path d="M50 108V74M50 90c-9-3-14-10-14-20M50 82c7-3 11-9 11-18M50 74V50"/>
+                                <circle cx="36" cy="66" r="2.5"/><circle cx="61" cy="60" r="2.5"/><circle cx="50" cy="46" r="2.5"/>
+                                <path d="M22 108c0-9 0-14-7-20M22 100c5-2 8-7 8-14"/>
+                                <path d="M72 36c6-8 17-8 24 0-7 8-18 8-24 0zM72 36l-9-7v14z"/>
+                                <circle cx="88" cy="35" r="1.5" fill="currentColor"/>
+                                <circle cx="94" cy="66" r="2"/><circle cx="100" cy="56" r="3"/>
+                            </svg>
+                            <div class="relative">
+                                <h3 class="font-serif text-2xl font-bold">Jelajah bawah laut</h3>
+                                <p class="mt-3 leading-7 text-white/80">Kenali ekosistem terumbu karang bersama penyelam dan pegiat konservasi.</p>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </section>
