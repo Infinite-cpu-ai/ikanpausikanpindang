@@ -39,9 +39,10 @@ if (!isSupabaseConfigured) {
     googleButton?.setAttribute('disabled', 'disabled');
 } else {
     let exchanging = false;
+    let registering = false;
 
     supabase.auth.onAuthStateChange(async (event, session) => {
-        if (!session?.access_token || exchanging) {
+        if (!session?.access_token || exchanging || registering) {
             return;
         }
 
@@ -139,6 +140,7 @@ if (!isSupabaseConfigured) {
         }
 
         submitButton?.setAttribute('disabled', 'disabled');
+        registering = mode === 'register';
 
         const { data, error } =
             mode === 'register'
@@ -146,23 +148,33 @@ if (!isSupabaseConfigured) {
                 : await supabase.auth.signInWithPassword({ email, password });
 
         if (error) {
+            registering = false;
             submitButton?.removeAttribute('disabled');
-            showMessage(
-                mode === 'register'
-                    ? error.message.toLowerCase().includes('already')
-                        ? 'Email ini sudah terdaftar. Silakan masuk.'
-                        : 'Pendaftaran gagal. Periksa data lalu coba lagi.'
-                    : 'Email atau password salah.',
-                'error',
-            );
+
+            if (mode === 'register' && error.message.toLowerCase().includes('already')) {
+                setMode('login');
+                showMessage('Email ini sudah terdaftar. Silakan masuk.', 'error');
+                passwordInput.value = '';
+                passwordInput.focus();
+
+                return;
+            }
+
+            showMessage(mode === 'register' ? 'Pendaftaran gagal. Periksa data lalu coba lagi.' : 'Email atau password salah.', 'error');
 
             return;
         }
 
-        // Tanpa verifikasi email, signUp langsung membuat sesi dan onAuthStateChange melanjutkan.
-        if (mode === 'register' && !data.session) {
+        if (mode === 'register') {
+            // Akun sudah dibuat. Sesi dari signUp dibuang supaya tidak otomatis masuk;
+            // pengguna login manual lewat form Masuk.
+            await supabase.auth.signOut({ scope: 'local' });
+            registering = false;
             submitButton?.removeAttribute('disabled');
-            showMessage('Akun dibuat, tetapi masih menunggu verifikasi email. Hubungi panitia.', 'error');
+            setMode('login');
+            passwordInput.value = '';
+            showMessage('Akun berhasil dibuat. Silakan masuk dengan email dan password-mu.');
+            passwordInput.focus();
         }
     });
 }
