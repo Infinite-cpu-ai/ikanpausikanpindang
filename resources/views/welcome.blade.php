@@ -123,7 +123,7 @@
                             <article class="rounded-3xl border border-white/10 bg-white/5 p-7">
                                 <div class="flex items-center justify-between border-b border-white/10 pb-5">
                                     <div><p class="text-sm text-[#63d8f2]">{{ $schedule['day'] }}</p><p class="mt-1 text-2xl font-bold">{{ $schedule['time'] }} WIB</p></div>
-                                    <span class="rounded-full bg-[#63d8f2] px-3 py-1 text-xs font-bold text-[#032744]">HARI {{ str_pad((string) ($loop->iteration), 2, '0', STR_PAD_LEFT) }}</span>
+                                    <span class="rounded-full bg-[#63d8f2] px-3 py-1 text-xs font-bold text-[#032744]">HARI {{ str_pad((string) $schedule['day_number'], 2, '0', STR_PAD_LEFT) }}</span>
                                 </div>
                                 <div class="pt-5"><h3 class="font-bold">{{ $schedule['title'] }}</h3><p class="mt-1 text-sm text-white/55">{{ $event['location'] }}</p></div>
                             </article>
