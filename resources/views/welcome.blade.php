@@ -57,7 +57,7 @@
             <section id="acara" class="bg-[#e9fbff] py-20 text-[#032744] lg:py-28">
                 <div class="mx-auto max-w-7xl px-6 lg:px-8">
                     <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end lg:gap-12">
-                        <h2 class="font-serif text-4xl font-bold leading-tight text-balance sm:text-5xl">Satu akhir pekan. Banyak cerita.</h2>
+                        <h2 class="font-serif text-4xl font-bold leading-tight text-balance sm:text-5xl">Tujuh hari. Banyak cerita.</h2>
                         <p class="max-w-2xl text-lg leading-8 text-[#032744]/70">Laut Bercerita adalah ruang temu untuk siapa pun yang ingin mengenal laut lebih dekat. Ikuti lokakarya, pertunjukan, jelajah kuliner, dan aksi nyata bersama komunitas pesisir.</p>
                     </div>
 
