@@ -52,6 +52,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::get('/summary', [DashboardController::class, 'summary'])->name('summary');
         Route::post('/check-in', [CheckInController::class, 'store'])->name('check-in');
     });
 });

@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Panel panitia - {{ config('app.name', 'Ikanpausikanpindang') }}</title>
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/admin.js'])
     </head>
     <body class="min-h-screen bg-trench text-white antialiased">
         <header class="border-b border-white/10 bg-trench/75">
@@ -17,7 +17,8 @@
             </nav>
         </header>
 
-        <main class="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
+        <main class="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10" data-admin-live data-summary-url="{{ route('admin.summary') }}">
+            <p class="inline-flex items-center gap-2 text-sm text-white/80" role="status"><span class="h-2 w-2 rounded-full bg-white/40" data-admin-dot aria-hidden="true"></span><span data-admin-status>Menghubungkan ke realtime…</span></p>
             @if (session('status'))
                 <div class="rounded-2xl border border-mist/40 bg-mist/10 p-4 text-mist" role="status">{{ session('status') }}</div>
             @endif
@@ -35,25 +36,25 @@
 
             <section aria-labelledby="slots-title">
                 <h2 id="slots-title" class="font-serif text-2xl font-bold">Kuota per kegiatan</h2>
-                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-admin-slots>
                     @foreach ($slots as $slot)
                         <div class="rounded-2xl border border-white/15 bg-white/5 p-4">
                             <p class="text-sm font-bold text-mist">{{ $event['schedules'][$slot->schedule_key]['day'] ?? '' }} · {{ $event['schedules'][$slot->schedule_key]['time'] ?? '' }}</p>
                             <p class="mt-1 font-semibold">{{ $event['schedules'][$slot->schedule_key]['title'] ?? $slot->schedule_key }}</p>
-                            <p class="mt-2 text-sm text-white/70">{{ $slot->registered_count }} / {{ $slot->quota }} terisi · sisa {{ $slot->remaining() }}</p>
+                            <p class="mt-2 text-sm text-white/70"><span class="font-mono font-bold tabular-nums text-white">{{ $slot->registered_count }}</span> / {{ $slot->quota }} terisi · sisa {{ $slot->remaining() }}</p>
                         </div>
                     @endforeach
                 </div>
             </section>
 
             <section aria-labelledby="registrations-title">
-                <h2 id="registrations-title" class="font-serif text-2xl font-bold">Pendaftar ({{ $registrations->count() }})</h2>
+                <h2 id="registrations-title" class="font-serif text-2xl font-bold">Pendaftar (<span data-admin-total>{{ $registrations->count() }}</span>)</h2>
                 <div class="mt-4 overflow-x-auto rounded-2xl border border-white/15">
                     <table class="w-full text-left text-sm">
                         <thead class="bg-white/10 text-xs uppercase tracking-wider text-white/60">
                             <tr><th class="p-3">Kode</th><th class="p-3">Nama</th><th class="p-3">Email</th><th class="p-3">Telepon</th><th class="p-3">Kegiatan</th><th class="p-3">Check-in</th></tr>
                         </thead>
-                        <tbody class="divide-y divide-white/10">
+                        <tbody class="divide-y divide-white/10" data-admin-rows>
                             @forelse ($registrations as $registration)
                                 <tr>
                                     <td class="p-3 font-mono">{{ $registration->ticket_code }}</td>

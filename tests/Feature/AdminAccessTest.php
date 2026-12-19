@@ -51,3 +51,20 @@ it('reports unknown and malformed ticket codes', function () {
     $this->actingAs($admin)->post(route('admin.check-in'), ['ticket_code' => 'salah'])
         ->assertSessionHasErrors('ticket_code');
 });
+
+it('serves the live summary only to admins', function () {
+    $this->getJson(route('admin.summary'))->assertUnauthorized();
+    $this->actingAs(User::factory()->create())->getJson(route('admin.summary'))->assertForbidden();
+
+    Registration::create([
+        'ticket_code' => 'LB27-ABCD1234', 'name' => 'Budi Santoso', 'email' => 'budi@example.com',
+        'phone' => '0812', 'gender' => 'male', 'schedule' => ['monday-15'],
+    ]);
+
+    $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]))
+        ->getJson(route('admin.summary'))
+        ->assertOk()
+        ->assertJsonPath('registrations.0.code', 'LB27-ABCD1234')
+        ->assertJsonPath('registrations.0.schedules', 1)
+        ->assertJsonPath('slots.0.quota', 100);
+});
